@@ -1,3 +1,21 @@
+# Self-Assessment Questions 
+# Question 1 - The fill decision feels the most ambiguous to me. I filled quantity_sold
+#    (94 missing, about 2%) with the mean, but I don't know why those values
+#    are missing. If they're missing because of returns or system errors, the
+#    mean could be a bad guess. I'd want to ask whoever collected the data
+#    what a blank quantity means. I also filled before I removed the 9,999
+#    placeholders, so the mean was probably a little inflated.
+# Question 2 - Mostly yes. My Exercise 3 and 6 comments explain why (IDs can't be
+#    guessed, 9,999 is a placeholder, negatives are returns). My Exercise 4
+#    code had no comments, so I'd add short ones saying why I used
+#    errors="coerce" (so bad dates become NaT instead of crashing) and why I
+#    stripped "$" and "," (so the text can be converted to a number).
+# Question 3 - The biggest surprise was the revenue max of 59,994, which is exactly
+#    9,999 x $6. The placeholder quantity was hiding in the data and .info()
+#    never showed it. After I dropped those 3 rows, the revenue mean fell
+#    from 440.97 to 409.32, so a few fake rows changed the average a lot.
+
+
 "--- Exercise 1 ---"
 
 import pandas as pd
