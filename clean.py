@@ -84,3 +84,15 @@ print(df.describe())
 df = df[df["quantity_sold"] != 9999]
 print("Shape after dropping placeholders:", df.shape)
 print(df.describe())
+
+"--- Exercise 7 ---"
+
+df.to_csv("data/clean_sales.csv", index=False)
+
+# Reload without parse_dates: order_date comes back as text
+check = pd.read_csv("data/clean_sales.csv")
+check.info()
+
+# Reload with parse_dates: order_date is datetime64
+clean = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+clean.info()
