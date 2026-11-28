@@ -15,3 +15,22 @@ print(df.isnull().sum())
 "--- Exercise 2 ---"
 
 df.columns = df.columns.str.lower().str.replace(" ", "_"); print(df.columns.tolist())
+
+"--- Exercise 3 ---"
+print("Shape before:", df.shape)
+
+# Choice 1: DROP rows missing order_id or order_date.
+# order_id (31 missing) is the unique identifier for each sale, so a row
+# without one can't be traced or checked for duplicates. order_date
+# (25 missing) is needed for any time-based analysis. Guessing either
+# value would invent data, so removing those rows is safer.
+df = df.dropna(subset=["order_id", "order_date"])
+
+# Choice 2: FILL quantity_sold with the column mean.
+# Only 94 of 4,800 values are missing (1.96%), so filling them with the
+# mean keeps those rows while barely shifting the column's average.
+# I fill after dropping, so the mean comes from the rows I'm keeping.
+df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].mean())
+
+print("Shape after:", df.shape)
+print(df[["order_id", "order_date", "quantity_sold"]].isnull().sum())
