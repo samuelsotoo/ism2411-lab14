@@ -60,3 +60,27 @@ print("Shape before:", df.shape)
 df = df.drop_duplicates()
 
 print("Shape after:", df.shape)
+
+"--- Exercise 6 ---"
+
+print(df.describe())
+
+# SUSPICIOUS STATISTICS
+# 1. Revenue max of 59,994 is about 138 times the 75th percentile (433.40)
+#    and equals exactly 9,999 x $6.00. A $6 item can't produce a $60K order,
+#    so this is the 9,999 quantity placeholder multiplying a normal price,
+#    not a real sale. Removing those 3 rows cut the revenue mean from 440.97
+#    to 409.32 and the std from 1,520.74 to 838.33.
+# 2. Revenue mean (409.32 after cleanup) is about 2.8 times the median
+#    (144.99), so the data is right-skewed. Most orders are low-ticket, with
+#    the middle 50% between $50 and $432, while a few bulk or high-priced
+#    orders pull the mean up. For the business, the median describes a
+#    typical order better than the mean. 
+
+# DROPPED ROWS
+# quantity_sold of 9,999 is a placeholder someone typed, not a real order,
+# so those rows are removed. Negative revenues are kept because they are
+# returns, real money that went back to customers.
+df = df[df["quantity_sold"] != 9999]
+print("Shape after dropping placeholders:", df.shape)
+print(df.describe())
